@@ -1,0 +1,9 @@
+# Pinneado a versiones probadas para evitar sorpresas en Render
+fastapi==0.115.0
+uvicorn[standard]==0.32.0
+python-multipart==0.0.12
+pillow==10.4.0
+# CPU-only de PyTorch — crítico para Render free tier (sin GPU + ahorra RAM)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.4.1
+torchvision==0.19.1

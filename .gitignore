@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Datos (NO subir a Git)
+data/
+*.zip
+
+# Modelos antiguos / experimentales — solo subimos mask_classifier.pt
+*_backup.pt
+*_v[0-9]*.pt

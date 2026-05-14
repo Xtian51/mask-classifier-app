@@ -1,0 +1,20 @@
+# render.yaml — Infrastructure as Code para Render
+# Este archivo le dice a Render cómo levantar el servicio.
+# Si conectas tu repo de GitHub a Render, este archivo permite que el deployment
+# se configure automáticamente cuando haces push.
+
+services:
+  - type: web
+    name: mask-classifier
+    runtime: python
+    region: oregon
+    plan: free
+    buildCommand: "pip install --upgrade pip && pip install -r requirements.txt"
+    startCommand: "uvicorn app:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: PORT
+        value: 10000
+    # Health check para que Render sepa que el servicio está vivo
+    healthCheckPath: /health
